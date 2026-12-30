@@ -4,6 +4,27 @@
     <!-- figma:head-start -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f4f4" />
+    <script>
+      // Apply the saved appearance before first paint (no flash of the wrong theme).
+      // Keep in sync with src/theme/ThemeProvider.tsx: same storage key and
+      // the same Gray 10 (light) / Gray 90 (dark) mapping.
+      (function () {
+        try {
+          var stored = localStorage.getItem('carbon:theme-preference');
+          var preference = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+          var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference;
+          var root = document.documentElement;
+          root.dataset.theme = resolved === 'dark' ? 'g90' : 'g10';
+          root.style.colorScheme = resolved;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', resolved === 'dark' ? '#262626' : '#f4f4f4');
+        } catch (e) {
+          /* Storage unavailable: default (light) tokens apply. */
+        }
+      })();
+    </script>
     <title><!-- figma:title --></title>
     <!-- figma:head-end -->
   </head>
