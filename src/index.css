@@ -64,7 +64,6 @@ h6 {
 h1 {
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 300;
-  letter-spacing: -0.02em;
   line-height: 1.15;
 }
 
@@ -111,7 +110,7 @@ svg {
 }
 
 ::selection {
-  background-color: var(--layer-selected);
+  background-color: var(--highlight);
   color: var(--text-primary);
 }
 
@@ -184,9 +183,9 @@ button[data-variant="primary"]:active:not(:disabled) {
 }
 
 button[data-variant="secondary"] {
-  background-color: var(--layer-01);
-  color: var(--text-primary);
-  border: 1px solid var(--border-strong);
+  /* Carbon secondary: filled gray, white text. */
+  background-color: var(--background-inverse);
+  color: var(--text-inverse);
 }
 
 button[data-variant="secondary"]:hover:not(:disabled) {
@@ -197,18 +196,39 @@ button[data-variant="secondary"]:active:not(:disabled) {
   background-color: var(--layer-active);
 }
 
-button[data-variant="tertiary"],
+/* Carbon tertiary: outlined in the link color; hover fills it. */
+button[data-variant="tertiary"] {
+  color: var(--link);
+  border: 1px solid var(--link);
+  background-color: transparent;
+  padding: 0 calc(1rem - 1px);
+}
+
+button[data-size="sm"][data-variant="tertiary"] {
+  padding: 0 calc(0.75rem - 1px);
+}
+
+button[data-size="lg"][data-variant="tertiary"] {
+  padding: 0 calc(1.25rem - 1px);
+}
+
+button[data-variant="tertiary"]:hover:not(:disabled) {
+  background-color: var(--link);
+  color: var(--text-on-color);
+}
+
+button[data-variant="tertiary"]:active:not(:disabled) {
+  background-color: var(--link-hover);
+  color: var(--text-on-color);
+}
+
+/* Carbon ghost: link-colored text with a layer hover. */
 button[data-variant="ghost"] {
   color: var(--link);
 }
 
-button[data-variant="tertiary"]:hover:not(:disabled),
 button[data-variant="ghost"]:hover:not(:disabled) {
   background-color: var(--layer-hover);
-}
-
-button[data-variant="ghost"] {
-  color: var(--text-primary);
 }
 
 button[data-variant="danger"] {
@@ -217,7 +237,11 @@ button[data-variant="danger"] {
 }
 
 button[data-variant="danger"]:hover:not(:disabled) {
-  opacity: 0.9;
+  background-color: #b81921;
+}
+
+button[data-variant="danger"]:active:not(:disabled) {
+  background-color: #750e13;
 }
 
 button[data-variant="inverse"] {
@@ -340,6 +364,10 @@ select {
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   cursor: pointer;
+}
+
+[data-theme="g90"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23c6c6c6' d='M8 11 3 6h10z'/%3E%3C/svg%3E");
 }
 
 textarea {
@@ -493,7 +521,7 @@ table {
 }
 
 thead {
-  background-color: var(--layer-03);
+  background-color: var(--layer-accent-01);
   color: var(--text-primary);
   font-weight: 600;
 }

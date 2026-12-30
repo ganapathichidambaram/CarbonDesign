@@ -31,9 +31,14 @@ top-right account menu, not a per-page toggle.
 ## Tokens
 
 All color lives in `src/theme/tokens.css` as semantic tokens
-(`--background`, `--layer-01`, `--text-primary`, `--brand`, …).
-`src/index.css` consumes the variables directly in element/attribute
-selectors — there is no utility layer in between.
+(`--background`, `--layer-01`, `--text-primary`, `--brand`, …). Values
+mirror `@carbon/themes` v11 (Gray 10 / Gray 90) — the same theme layer
+that backs ibm.com and Carbon for IBM.com — plus Carbon's official
+button component tokens (primary hover `#0050e6`, danger hover
+`#b81921`, …), so the template matches IBM.com styling without
+importing any of its packages. `src/index.css` consumes the variables
+directly in element/attribute selectors — there is no utility layer in
+between.
 
 Rules:
 

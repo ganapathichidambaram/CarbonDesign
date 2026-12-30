@@ -92,7 +92,7 @@ export function Login({ onEnter }: { onEnter: (email?: string) => void }) {
               Sign in <Icon name="arrow" />
             </Button>
           </form>
-          <Button variant="tertiary" onClick={() => onEnter()}>
+          <Button variant="ghost" onClick={() => onEnter()}>
             Continue to demo dashboard <Icon name="arrow" />
           </Button>
         </div>

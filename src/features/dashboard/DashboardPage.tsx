@@ -168,7 +168,7 @@ export function DashboardPage({
             title="Recent activity"
             description="Latest changes by your team."
             actions={
-              <Button variant="tertiary" size="sm" onClick={() => onNavigate("users", "roles")}>
+              <Button variant="ghost" size="sm" onClick={() => onNavigate("users", "roles")}>
                 Audit view
               </Button>
             }

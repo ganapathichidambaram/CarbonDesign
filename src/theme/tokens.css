@@ -1,6 +1,10 @@
 /**
  * Carbon theme tokens — the single source of truth for this design system.
  *
+ * Values mirror `@carbon/themes` v11 (Gray 10 / Gray 90) — the same theme
+ * layer that backs ibm.com and Carbon for IBM.com — so this template matches
+ * IBM.com styling without importing any of its code.
+ *
  * Two themes ship:
  *   - Gray 10 (`[data-theme="g10"]`) — light theme, default
  *   - Gray 90 (`[data-theme="g90"]`) — dark theme
@@ -41,63 +45,68 @@
 
   --blue-30: #a6c8ff;
   --blue-40: #78a9ff;
+  --blue-50: #4589ff;
   --blue-60: #0f62fe;
   --blue-70: #0353e9;
   --blue-80: #002d9c;
 
   --red-40: #ff8389;
   --red-60: #da1e28;
-  --green-40: #6fdc8c;
-  --green-60: #198038;
+  --green-20: #a7f0ba;
+  --green-30: #42be65;
+  --green-40: #24a148;
+  --green-50: #198038;
   --yellow-30: #f1c21b;
 
   /* Semantic — surfaces */
   --background: var(--gray-10);
   --layer-01: var(--white);
   --layer-02: var(--gray-10);
-  --layer-03: var(--gray-20);
+  --layer-03: var(--white);
+  --layer-accent-01: var(--gray-20); /* DataTable-style header bands */
   --layer-hover: #e8e8e8;
-  --layer-active: #dcdcdc;
-  --layer-selected: #d0e2ff;
+  --layer-active: #c6c6c6;
+  --layer-selected: rgb(141 141 141 / 0.2);
+  --highlight: #d0e2ff; /* text selection */
   --field-01: var(--white);
   --field-02: var(--gray-10);
   --field-hover: #e8e8e8;
-  --skeleton: var(--gray-20);
-  --overlay: rgb(22 22 22 / 0.55);
+  --skeleton: #e8e8e8;
+  --overlay: rgb(0 0 0 / 0.6);
 
   /* Semantic — borders */
   --border-subtle: var(--gray-20);
   --border-strong: var(--gray-50);
-  --border-interactive: var(--gray-100);
+  --border-interactive: var(--blue-60);
 
   /* Semantic — text & icons */
   --text-primary: var(--gray-100);
   --text-secondary: var(--gray-70);
-  --text-placeholder: var(--gray-60);
-  --text-disabled: var(--gray-40);
+  --text-placeholder: rgb(22 22 22 / 0.4);
+  --text-disabled: rgb(22 22 22 / 0.25);
   --text-error: var(--red-60);
-  --text-success: var(--green-60);
+  --text-success: var(--green-40);
   --text-warning: #8a3800;
-  --text-link: var(--blue-70);
+  --text-link: var(--link);
   --text-on-color: var(--white);
-  --text-inverse: var(--gray-10);
+  --text-inverse: var(--white);
   --icon-primary: var(--gray-100);
   --icon-secondary: var(--gray-70);
 
   /* Semantic — interactive */
-  --link: var(--blue-70);
-  --link-hover: var(--blue-80);
+  --link: var(--blue-60);
+  --link-hover: #0043ce;
   --brand: var(--blue-60);
-  --brand-hover: var(--blue-70);
+  --brand-hover: #0050e6;
   --brand-active: var(--blue-80);
   --focus: var(--blue-60);
-  --background-inverse: var(--gray-100);
+  --background-inverse: var(--gray-80);
 
   /* Semantic — support (status) */
   --support-error: var(--red-60);
-  --support-success: var(--green-60);
+  --support-success: var(--green-40);
   --support-warning: var(--yellow-30);
-  --support-info: var(--blue-60);
+  --support-info: #0043ce;
   --support-error-bg: #fff1f1;
   --support-success-bg: #defbe6;
   --support-warning-bg: #fcf4d6;
@@ -119,48 +128,50 @@
   --layer-01: var(--gray-80);
   --layer-02: var(--gray-70);
   --layer-03: var(--gray-60);
+  --layer-accent-01: var(--gray-70);
   --layer-hover: #474747;
-  --layer-active: var(--gray-70);
-  --layer-selected: var(--blue-80);
+  --layer-active: var(--gray-60);
+  --layer-selected: rgb(141 141 141 / 0.24);
+  --highlight: var(--blue-80);
   --field-01: var(--gray-80);
   --field-02: var(--gray-70);
   --field-hover: #474747;
-  --skeleton: var(--gray-70);
+  --skeleton: #333333;
   --overlay: rgb(0 0 0 / 0.6);
 
   /* Semantic — borders */
-  --border-subtle: var(--gray-70);
-  --border-strong: var(--gray-40);
-  --border-interactive: var(--gray-10);
+  --border-subtle: var(--gray-60);
+  --border-strong: var(--gray-50);
+  --border-interactive: var(--blue-50);
 
   /* Semantic — text & icons */
   --text-primary: var(--gray-10);
   --text-secondary: var(--gray-30);
-  --text-placeholder: var(--gray-40);
-  --text-disabled: var(--gray-60);
+  --text-placeholder: rgb(244 244 244 / 0.4);
+  --text-disabled: rgb(244 244 244 / 0.25);
   --text-error: var(--red-40);
-  --text-success: var(--green-40);
+  --text-success: var(--green-30);
   --text-warning: var(--yellow-30);
-  --text-link: var(--blue-30);
+  --text-link: var(--link);
   --text-on-color: var(--white);
   --text-inverse: var(--gray-100);
   --icon-primary: var(--gray-10);
   --icon-secondary: var(--gray-30);
 
   /* Semantic — interactive */
-  --link: var(--blue-30);
-  --link-hover: #d0e2ff;
+  --link: var(--blue-40);
+  --link-hover: var(--blue-30);
   --brand: var(--blue-60);
-  --brand-hover: var(--blue-70);
+  --brand-hover: #0050e6;
   --brand-active: var(--blue-80);
-  --focus: var(--blue-40);
+  --focus: var(--white);
   --background-inverse: var(--gray-10);
 
   /* Semantic — support (status) */
   --support-error: var(--red-40);
-  --support-success: var(--green-40);
+  --support-success: var(--green-30);
   --support-warning: var(--yellow-30);
-  --support-info: var(--blue-40);
+  --support-info: var(--blue-50);
   --support-error-bg: #2d0a0a;
   --support-success-bg: #061f0c;
   --support-warning-bg: #2e2000;
