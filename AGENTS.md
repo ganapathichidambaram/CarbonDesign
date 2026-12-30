@@ -71,9 +71,13 @@ instead, keeping the icon layer a few kilobytes.
 
 ## Fonts
 
-IBM Plex Sans and IBM Plex Mono are self-hosted via `@fontsource`
-packages and imported at the top of `src/index.css` (no external font
-requests).
+IBM Plex Sans is self-hosted as a **variable-weight font**
+(`@fontsource-variable/ibm-plex-sans/wght.css`, weights 100–700 in one
+~49 KB latin file) and IBM Plex Mono as a static 400 via
+`@fontsource/ibm-plex-mono`; both are imported at the top of
+`src/index.css` (no external font requests). Do not add per-weight
+`@fontsource/ibm-plex-sans/<weight>.css` imports — any weight in the
+100–700 range resolves from the variable file automatically.
 
 ## Pages
 
