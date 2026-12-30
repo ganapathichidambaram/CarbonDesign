@@ -1,45 +1,94 @@
-# figma-make-app
+# Carbon Workspace
 
-React + Vite + Tailwind CSS project running inside Figma Make.
+React + Vite workspace app styled with **global, element-level CSS** and
+**Carbon Design System tokens**. No Tailwind, no utility-class styling in
+TSX — components render plain semantic markup; all styling lives in
+`src/index.css`.
 
-This file is supplied as project instructions at the start of each task. Do not reread it before opening source.
+## Development
 
-## Development Server
+```sh
+pnpm install
+pnpm dev        # Vite dev server (host 0.0.0.0, port $PORT or 8443)
+pnpm build      # production build to dist/
+pnpm preview    # serve the production build
+pnpm format     # oxfmt
+```
 
-A Vite development server is **already running** on `$PORT` (default 8443). You don't need to start it manually.
-
-- Preview URL: The user can access the running app through the preview panel
-- Hot reload: Changes to source files are reflected immediately
+Toolchain versions are pinned in `.mise.toml` (Node 22, pnpm 10.34.3).
 
 ## Project Structure
 
-This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
+- `src/main.tsx` — React entrypoint; mounts `App` inside `ThemeProvider`
+- `src/App.tsx` — auth gate + hash routing + shared state (`pageContent` map)
+- `src/index.css` — **the only stylesheet**: element/`data-*`-attribute
+  selectors for every pattern in the app
+- `src/theme/tokens.css` — semantic Carbon tokens for Gray 10 (light) and
+  Gray 90 (dark); the single source of truth for color
+- `src/theme/ThemeProvider.tsx` — System/Light/Dark preference
+  (`localStorage` key `carbon:theme-preference`; keep in sync with the
+  inline script in `index.html`)
+- `src/components/ui/` — primitives: Button, IconButton, Field (inputs,
+  selects, checkbox, radio, switch), Panel/StatCard/Tag/Alert, Dialog,
+  Tabs, Chart, Icon
+- `src/components/layout/` — AppShell (header + nav), TopNav, MobileNav,
+  UserMenu, PageHeader
+- `src/features/` — pages: `auth/Login`, `dashboard/DashboardPage`,
+  `users/UsersPage`
+- `src/lib/router.ts` — hash router + `NAV_ENTRIES` page registry
+- `src/data/` — seed data and the mock `workspaceApi` adapter
+- `vite.config.ts` — minimal config: React plugin + `@` → `src` alias
 
-- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work (starts as a minimal stub that can be replaced directly for self-contained prototypes)
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
-- `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
-- `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
-- `.mise.toml` - Toolchain versions for Node.js and pnpm
+## Styling rules (important)
 
-## Dependencies
+1. **TSX contains markup only.** Do not add `className` or inline styles
+   to components. Style by HTML element and by the small set of semantic
+   `data-*` hooks declared in `src/index.css`:
+   - `data-variant` / `data-size` on `button` (primary, secondary,
+     tertiary, ghost, danger, inverse; sm, md, lg)
+   - `data-icon-only` on icon buttons, `data-mobile-toggle` in the header
+   - `data-field` (form field wrapper), `data-hidden` (visually hidden)
+   - `data-panel`, `data-stat`, `data-tag` + `data-tone`, `data-alert`
+   - `data-shell`, `data-app-header`, `data-brand`, `data-mobile-nav`,
+     `data-user-menu`, `data-page-header`, `data-page`, `data-stats`,
+     `data-grid`, `data-panel-body`, `data-table-region`, `data-toolbar`,
+     `data-roles`, `data-role`, `data-matrix`, `data-chart`, `data-feed`,
+     `data-login`, `data-skip-link`
+2. **Semantic tokens only.** Reference `var(--background)`,
+   `var(--layer-01)`, `var(--text-primary)`, `var(--brand)`, … — never a
+   hard-coded hex. Primitives (gray/blue scales) are audit-only.
+3. New visual patterns are added to `src/index.css` as tag/attribute
+   selectors, keeping the stylesheet the single place to audit design.
 
-- Runtime: React 19 and React DOM 19
-- Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
-- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
-- Formatting: oxfmt
+## Icons
 
-## Styling
+Icons are **Carbon icon glyphs vendored as path data** in
+`src/components/ui/Icon.tsx` (`<Icon name="…" size={16|18|20} />`, from
+`@carbon/icons`, Apache-2.0). They inherit `currentColor` so they
+re-theme with the tokens. **Do not add SVG image assets or icon
+packages** — copy the glyph's `viewBox` + path data into the registry
+instead, keeping the icon layer a few kilobytes.
 
-This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This scaffold does not need a Tailwind config file or PostCSS config.
+## Fonts
 
-`src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
+IBM Plex Sans is self-hosted as a **variable-weight font**
+(`@fontsource-variable/ibm-plex-sans/wght.css`, weights 100–700 in one
+~49 KB latin file) and IBM Plex Mono as a static 400 via
+`@fontsource/ibm-plex-mono`; both are imported at the top of
+`src/index.css` (no external font requests). Do not add per-weight
+`@fontsource/ibm-plex-sans/<weight>.css` imports — any weight in the
+100–700 range resolves from the variable file automatically.
 
-Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.
+## Pages
+
+Add a page: create `src/features/<name>/<Name>Page.tsx`, register it in
+`NAV_ENTRIES` (`src/lib/router.ts`), render it in `pageContent`
+(`src/App.tsx`), optionally add capabilities in
+`src/data/workspace.ts` (`capabilitiesByPage`). See
+`docs/adding-pages.md`.
 
 ## Code quality
 
-- Use double quotes for strings containing apostrophes (`"We're here to help"`), or escape them in single-quoted strings. An unescaped apostrophe in a single-quoted string breaks the build.
-- Ensure JSX tags are closed and braces are balanced.
-- Export components as default exports.
+- TypeScript strict mode; `pnpm exec tsc --noEmit` must pass.
+- Format with `pnpm format` (oxfmt).
+- Use double quotes for strings containing apostrophes, or escape them.

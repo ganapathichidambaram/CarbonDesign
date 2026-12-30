@@ -1,71 +1,154 @@
+import type { SVGProps } from "react";
+
 /**
- * Central icon registry. Every icon in the app renders through this
- * component so size, stroke and color stay consistent site-wide.
- * Icons inherit `currentColor` — style them with text tokens
- * (e.g. `text-icon-secondary`), never with hard-coded colors.
+ * Central icon registry — Carbon icon glyphs (`@carbon/icons`, Apache-2.0,
+ * https://github.com/carbon-design-system/carbon) vendored as path data.
+ *
+ * Inlining the paths keeps the icon layer to a few kilobytes in every mode:
+ * no icon megapackage in the dependency pre-bundle, no per-icon image
+ * requests, and no runtime dependency. Glyphs use fill="currentColor" so
+ * they re-theme with the semantic tokens automatically.
+ *
+ * Every icon renders through this component so size and color stay
+ * consistent site-wide. To add one, copy its viewBox + `d` path data from
+ * https://github.com/carbon-design-system/carbon/tree/main/packages/icons
+ * into the registry below.
  */
 
-const assets = {
-  menu: 'fbdf0e9c9adbef30',
-  close: '0c18253195cacb1d',
-  chevron: '96b808d0107bb2f1',
-  minus: 'a9a3a054bc0e3636',
-  plus: '1fb46b9eacb71ab4',
-  invalid: 'da71daf85305cae2',
-  eye: '306b523f2f46d457',
-  add: '26804daa2e8b8e8d',
-  refresh: '5feda3910680fee7',
-  search: 'd2b73b3cf98e4232',
-  previous: '65092e6d1650c9fd',
-  next: '5837730545e5faf0',
-} as const;
+type Glyph = { viewBox: string; d: string[] };
 
-const strokes = {
-  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
-  folder: 'M3 6h7l2 3h9v10H3z',
-  sliders: 'M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-7 0v6',
-  layers: 'm12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5',
-  arrow: 'M4 12h15m-6-6 6 6-6 6',
-  logout: 'M10 4H4v16h6m4-13 5 5-5 5m-5-5h10',
-  check: 'm5 12 4 4L19 6',
-  launch: 'M13 4h7v7m0-7-9 9m7 0v7H4V6h7',
-  sun: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-13v3m0 10v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1m0-14.2-2.1 2.1m-10 10-2.1 2.1',
-  moon: 'M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9Z',
-  monitor: 'M3 4h18v12H3zM8 20h8m-4-4v4',
-  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0',
-  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
-  shield: 'M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Zm-3.5-9.5 2.5 2.5 4.5-5',
-  chart: 'M3 3v18h18M8 17v-6m5 6V7m5 10v-9',
-  settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4-3a7.4 7.4 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-2-1.2L14.6 3H9.4L9 5.7a7.6 7.6 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7.4 7.4 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7.6 7.6 0 0 0 2 1.2l.4 2.7h5.2l.4-2.7a7.6 7.6 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.06-.4.1-.8.1-1.2Z',
-} as const;
+const glyphs = {
+  menu: {
+    viewBox: "0 0 16 16",
+    d: ["M2 12H14V13H2z", "M2 9H14V10H2z", "M2 6H14V7H2z", "M2 3H14V4H2z"],
+  },
+  close: {
+    viewBox: "0 0 32 32",
+    d: [
+      "M17.4141 16 24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16z",
+    ],
+  },
+  chevron: { viewBox: "0 0 32 32", d: ["M24 12 16 22 8 12z"] },
+  minus: { viewBox: "0 0 32 32", d: ["M8 15H24V17H8z"] },
+  plus: {
+    viewBox: "0 0 32 32",
+    d: ["M17 15 17 8 15 8 15 15 8 15 8 17 15 17 15 24 17 24 17 17 24 17 24 15z"],
+  },
+  add: {
+    viewBox: "0 0 32 32",
+    d: ["M17 15 17 8 15 8 15 15 8 15 8 17 15 17 15 24 17 24 17 17 24 17 24 15z"],
+  },
+  invalid: {
+    viewBox: "0 0 16 16",
+    d: [
+      "M8,1C4.2,1,1,4.2,1,8s3.2,7,7,7s7-3.1,7-7S11.9,1,8,1z M7.5,4h1v5h-1C7.5,9,7.5,4,7.5,4z M8,12.2 c-0.4,0-0.8-0.4-0.8-0.8s0.3-0.8,0.8-0.8c0.4,0,0.8,0.4,0.8,0.8S8.4,12.2,8,12.2z",
+      "M7.5,4h1v5h-1C7.5,9,7.5,4,7.5,4z M8,12.2c-0.4,0-0.8-0.4-0.8-0.8s0.3-0.8,0.8-0.8 c0.4,0,0.8,0.4,0.8,0.8S8.4,12.2,8,12.2z",
+    ],
+  },
+  eye: {
+    viewBox: "0 0 16 16",
+    d: [
+      "M15.5,7.8C14.3,4.7,11.3,2.6,8,2.5C4.7,2.6,1.7,4.7,0.5,7.8c0,0.1,0,0.2,0,0.3c1.2,3.1,4.1,5.2,7.5,5.3 c3.3-0.1,6.3-2.2,7.5-5.3C15.5,8.1,15.5,7.9,15.5,7.8z M8,12.5c-2.7,0-5.4-2-6.5-4.5c1-2.5,3.8-4.5,6.5-4.5s5.4,2,6.5,4.5 C13.4,10.5,10.6,12.5,8,12.5z",
+      "M8,5C6.3,5,5,6.3,5,8s1.3,3,3,3s3-1.3,3-3S9.7,5,8,5z M8,10c-1.1,0-2-0.9-2-2s0.9-2,2-2s2,0.9,2,2S9.1,10,8,10z",
+    ],
+  },
+  eyeOff: {
+    viewBox: "0 0 16 16",
+    d: [
+      "M2.6,11.3l0.7-0.7C2.6,9.8,1.9,9,1.5,8c1-2.5,3.8-4.5,6.5-4.5c0.7,0,1.4,0.1,2,0.4l0.8-0.8C9.9,2.7,9,2.5,8,2.5 C4.7,2.6,1.7,4.7,0.5,7.8c0,0.1,0,0.2,0,0.3C1,9.3,1.7,10.4,2.6,11.3z",
+      "M6,7.9c0.1-1,0.9-1.8,1.8-1.8l0.9-0.9C7.2,4.7,5.5,5.6,5.1,7.2C5,7.7,5,8.3,5.1,8.8L6,7.9z",
+      "M15.5,7.8c-0.6-1.5-1.6-2.8-2.9-3.7L15,1.7L14.3,1L1,14.3L1.7,15l2.6-2.6c1.1,0.7,2.4,1,3.7,1.1c3.3-0.1,6.3-2.2,7.5-5.3 C15.5,8.1,15.5,7.9,15.5,7.8z M10,8c0,1.1-0.9,2-2,2c-0.3,0-0.7-0.1-1-0.3L9.7,7C9.9,7.3,10,7.6,10,8z M8,12.5c-1,0-2.1-0.3-3-0.8 l1.3-1.3c1.4,0.9,3.2,0.6,4.2-0.8c0.7-1,0.7-2.4,0-3.4l1.4-1.4c1.1,0.8,2,1.9,2.6,3.2C13.4,10.5,10.6,12.5,8,12.5z",
+    ],
+  },
+  folder: {
+    viewBox: "0 0 32 32",
+    d: [
+      "M11.17,6l3.42,3.41.58.59H28V26H4V6h7.17m0-2H4A2,2,0,0,0,2,6V26a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V10a2,2,0,0,0-2-2H16L12.59,4.59A2,2,0,0,0,11.17,4Z",
+    ],
+  },
+  arrow: {
+    viewBox: "0 0 16 16",
+    d: ["M9.3 3.7 13.1 7.5 1 7.5 1 8.5 13.1 8.5 9.3 12.3 10 13 15 8 10 3z"],
+  },
+  logout: {
+    viewBox: "0 0 32 32",
+    d: [
+      "M6,30H18a2.0023,2.0023,0,0,0,2-2V25H18v3H6V4H18V7h2V4a2.0023,2.0023,0,0,0-2-2H6A2.0023,2.0023,0,0,0,4,4V28A2.0023,2.0023,0,0,0,6,30Z",
+      "M20.586 20.586 24.172 17 10 17 10 15 24.172 15 20.586 11.414 22 10 28 16 22 22 20.586 20.586z",
+    ],
+  },
+  check: {
+    viewBox: "0 0 32 32",
+    d: ["M13 24 4 15 5.414 13.586 13 21.171 26.586 7.586 28 9 13 24z"],
+  },
+  sun: {
+    viewBox: "0 0 32 32",
+    d: [
+      "M16,12a4,4,0,1,1-4,4,4.0045,4.0045,0,0,1,4-4m0-2a6,6,0,1,0,6,6,6,6,0,0,0-6-6Z",
+      "M6.854 5.375H8.854V10.333H6.854z",
+      "M2 15.005H7V17.005000000000003H2z",
+      "M5.375 23.147H10.333V25.147H5.375z",
+      "M15 25.005H17V30.005H15z",
+      "M23.147 21.668H25.147V26.625999999999998H23.147z",
+      "M25 15.005H30V17.005000000000003H25z",
+      "M21.668 6.854H26.625999999999998V8.854H21.668z",
+      "M15 2.005H17V7.005H15z",
+    ],
+  },
+  moon: {
+    viewBox: "0 0 32 32",
+    d: [
+      "M13.5025,5.4136A15.0755,15.0755,0,0,0,25.096,23.6082a11.1134,11.1134,0,0,1-7.9749,3.3893c-.1385,0-.2782.0051-.4178,0A11.0944,11.0944,0,0,1,13.5025,5.4136M14.98,3a1.0024,1.0024,0,0,0-.1746.0156A13.0959,13.0959,0,0,0,16.63,28.9973c.1641.006.3282,0,.4909,0a13.0724,13.0724,0,0,0,10.702-5.5556,1.0094,1.0094,0,0,0-.7833-1.5644A13.08,13.08,0,0,1,15.8892,4.38,1.0149,1.0149,0,0,0,14.98,3Z",
+    ],
+  },
+  monitor: {
+    viewBox: "0 0 32 32",
+    d: [
+      "M28,4H4A2,2,0,0,0,2,6V22a2,2,0,0,0,2,2h8v4H8v2H24V28H20V24h8a2,2,0,0,0,2-2V6A2,2,0,0,0,28,4ZM18,28H14V24h4Zm10-6H4V6H28Z",
+    ],
+  },
+  users: {
+    viewBox: "0 0 32 32",
+    d: [
+      "M30,30H28V25a5.0057,5.0057,0,0,0-5-5V18a7.0078,7.0078,0,0,1,7,7Z",
+      "M22,30H20V25a5.0059,5.0059,0,0,0-5-5H9a5.0059,5.0059,0,0,0-5,5v5H2V25a7.0082,7.0082,0,0,1,7-7h6a7.0082,7.0082,0,0,1,7,7Z",
+      "M20,2V4a5,5,0,0,1,0,10v2A7,7,0,0,0,20,2Z",
+      "M12,4A5,5,0,1,1,7,9a5,5,0,0,1,5-5m0-2a7,7,0,1,0,7,7A7,7,0,0,0,12,2Z",
+    ],
+  },
+  shield: {
+    viewBox: "0 0 32 32",
+    d: [
+      "M14 16.59 11.41 14 10 15.41 14 19.41 22 11.41 20.59 10 14 16.59z",
+      "M16,30,9.8242,26.7071A10.9818,10.9818,0,0,1,4,17V4A2.0021,2.0021,0,0,1,6,2H26a2.0021,2.0021,0,0,1,2,2V17a10.9818,10.9818,0,0,1-5.8242,9.7071ZM6,4V17a8.9852,8.9852,0,0,0,4.7656,7.9423L16,27.7333l5.2344-2.791A8.9852,8.9852,0,0,0,26,17V4Z",
+    ],
+  },
+  chart: {
+    viewBox: "0 0 32 32",
+    d: ["M4,2H2V28a2,2,0,0,0,2,2H30V28H4V25H26V17H4V13H18V5H4ZM24,19v4H4V19ZM16,7v4H4V7Z"],
+  },
+} as const satisfies Record<string, Glyph>;
 
-export type IconName = keyof typeof assets | keyof typeof strokes;
+export type IconName = keyof typeof glyphs;
 
-export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
-  if (name in assets) {
-    const id = assets[name as keyof typeof assets];
-    const assetSize = name === 'menu' || name === 'close' ? 20 : 16;
-    if (name === 'invalid') return <img alt="" width={assetSize} height={assetSize} src={`/assets/${id}.svg`} />;
-    return (
-      <span
-        aria-hidden="true"
-        className="block shrink-0 bg-current"
-        style={{ width: assetSize, height: assetSize, mask: `url(/assets/${id}.svg) center / auto no-repeat` }}
-      />
-    );
-  }
+export type IconProps = SVGProps<SVGSVGElement> & { name: IconName; size?: number };
+
+export function Icon({ name, size = 18, ...props }: IconProps) {
+  const glyph = glyphs[name];
   return (
     <svg
+      data-icon
       aria-hidden="true"
       width={size}
       height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      className="shrink-0"
+      viewBox={glyph.viewBox}
+      fill="currentColor"
+      focusable="false"
+      {...props}
     >
-      <path d={strokes[name as keyof typeof strokes]} />
+      {glyph.d.map((d) => (
+        <path key={d.slice(0, 12)} d={d} />
+      ))}
     </svg>
   );
 }

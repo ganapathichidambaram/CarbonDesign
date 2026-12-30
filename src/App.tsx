@@ -1,11 +1,17 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { AppShell } from '@/components/layout/AppShell';
-import { Login } from '@/features/auth/Login';
-import { DashboardPage } from '@/features/dashboard/DashboardPage';
-import { UsersPage } from '@/features/users/UsersPage';
-import { getUsers, initialRolePermissions, type PermissionKey, type RoleId, type WorkspaceUser } from '@/data/workspace';
-import { workspaceApi } from '@/data/api';
-import { navigateTo, parseHash, type PageId, type Route } from '@/lib/router';
+import { useEffect, useState, type ReactNode } from "react";
+import { AppShell } from "@/components/layout/AppShell";
+import { Login } from "@/features/auth/Login";
+import { DashboardPage } from "@/features/dashboard/DashboardPage";
+import { UsersPage } from "@/features/users/UsersPage";
+import {
+  getUsers,
+  initialRolePermissions,
+  type PermissionKey,
+  type RoleId,
+  type WorkspaceUser,
+} from "@/data/workspace";
+import { workspaceApi } from "@/data/api";
+import { navigateTo, parseHash, type PageId, type Route } from "@/lib/router";
 
 /**
  * Prototype shell: authentication gate + hash routing + shared
@@ -15,17 +21,17 @@ import { navigateTo, parseHash, type PageId, type Route } from '@/lib/router';
  * header, navigation and permissions catalog update automatically.
  */
 export default function App() {
-  const [screen, setScreen] = useState<'dashboard' | 'login'>('dashboard');
+  const [screen, setScreen] = useState<"dashboard" | "login">("dashboard");
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
   // Seed synchronously for first paint; refreshed from the (mock) API below.
   const [users, setUsers] = useState<WorkspaceUser[]>(getUsers);
   const [rolePermissions, setRolePermissions] = useState(initialRolePermissions);
-  const [currentUser, setCurrentUser] = useState({ name: 'Demo user', email: '' });
+  const [currentUser, setCurrentUser] = useState({ name: "Demo user", email: "" });
 
   useEffect(() => {
     const onHashChange = () => setRoute(parseHash(window.location.hash));
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
   useEffect(() => {
@@ -43,27 +49,29 @@ export default function App() {
 
   // On page change: start at the top and move focus to the new page's heading.
   useEffect(() => {
-    if (screen !== 'dashboard') return;
+    if (screen !== "dashboard") return;
     window.scrollTo(0, 0);
-    requestAnimationFrame(() => document.querySelector<HTMLElement>('#main h1')?.focus());
+    requestAnimationFrame(() => document.querySelector<HTMLElement>("#main h1")?.focus());
   }, [route, screen]);
 
-  function switchScreen(next: 'dashboard' | 'login', email?: string) {
+  function switchScreen(next: "dashboard" | "login", email?: string) {
     if (email) setCurrentUser((u) => ({ ...u, email }));
     setScreen(next);
-    if (next === 'dashboard') navigateTo('dashboard');
+    if (next === "dashboard") navigateTo("dashboard");
     window.scrollTo(0, 0);
   }
 
   function togglePermission(role: RoleId, key: PermissionKey) {
     setRolePermissions((current) => ({
       ...current,
-      [role]: current[role].includes(key) ? current[role].filter((k) => k !== key) : [...current[role], key],
+      [role]: current[role].includes(key)
+        ? current[role].filter((k) => k !== key)
+        : [...current[role], key],
     }));
   }
 
-  if (screen === 'login') {
-    return <Login onEnter={(email) => switchScreen('dashboard', email)} />;
+  if (screen === "login") {
+    return <Login onEnter={(email) => switchScreen("dashboard", email)} />;
   }
 
   const { page, sub } = route;
@@ -73,14 +81,14 @@ export default function App() {
     dashboard: (
       <DashboardPage
         userCount={users.length}
-        invitedCount={users.filter((u) => u.status === 'Invited').length}
+        invitedCount={users.filter((u) => u.status === "Invited").length}
         onNavigate={navigate}
       />
     ),
     users: (
       <UsersPage
-        key={sub ?? 'users'}
-        initialTab={sub === 'roles' ? 'roles' : 'users'}
+        key={sub ?? "users"}
+        initialTab={sub === "roles" ? "roles" : "users"}
         users={users}
         rolePermissions={rolePermissions}
         onUpdateUser={(user) => setUsers((list) => list.map((u) => (u.id === user.id ? user : u)))}
@@ -97,7 +105,7 @@ export default function App() {
       onNavigate={navigate}
       userName={currentUser.name}
       userEmail={currentUser.email || undefined}
-      onSignOut={() => switchScreen('login')}
+      onSignOut={() => switchScreen("login")}
     >
       {pageContent[page]}
     </AppShell>
