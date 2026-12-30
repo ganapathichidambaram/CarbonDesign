@@ -62,11 +62,12 @@ Toolchain versions are pinned in `.mise.toml` (Node 22, pnpm 10.34.3).
 
 ## Icons
 
-Icons come from `@carbon/icons-react` through the registry in
-`src/components/ui/Icon.tsx` (`<Icon name="…" size={16|18|20} />`). Only
-glyphs listed in the registry are bundled; they inherit `currentColor` so
-they re-theme with the tokens. **Do not add SVG image assets** — add the
-icon to the registry instead.
+Icons are **Carbon icon glyphs vendored as path data** in
+`src/components/ui/Icon.tsx` (`<Icon name="…" size={16|18|20} />`, from
+`@carbon/icons`, Apache-2.0). They inherit `currentColor` so they
+re-theme with the tokens. **Do not add SVG image assets or icon
+packages** — copy the glyph's `viewBox` + path data into the registry
+instead, keeping the icon layer a few kilobytes.
 
 ## Fonts
 

@@ -59,8 +59,8 @@ declared with `data-*` attributes and styled globally in `index.css`:
 - `Panel`, `Tag`, `Alert`, `StatCard`
 - `Dialog` — native `<dialog>` with focus restore
 - `Tabs`, `BarChart` / `DonutChart` — token-driven, theme-aware
-- `Icon` — central registry over `@carbon/icons-react`; glyphs inherit
-  `currentColor`, no SVG assets are shipped
+- `Icon` — central registry of vendored Carbon glyphs (path data only);
+  inherits `currentColor`, no icon package or SVG assets
 
 Layout (`src/components/layout/`):
 
