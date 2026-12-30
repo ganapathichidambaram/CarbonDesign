@@ -16,15 +16,15 @@
  *
  * The active theme is set on `<html data-theme="g10 | g90">` by
  * `src/theme/ThemeProvider.tsx` (and by an inline script in `index.html`
- * before first paint). Tailwind utilities such as `bg-layer-01` or
- * `text-text-secondary` are mapped to these tokens in `src/index.css`.
+ * before first paint). Global styling in `src/index.css` consumes these
+ * variables directly.
  */
 
 /* ------------------------------------------------------------------ */
 /* Light theme — Gray 10                                               */
 /* ------------------------------------------------------------------ */
 :root,
-[data-theme='g10'] {
+[data-theme="g10"] {
   /* Primitives (audit-only, never used directly by components) */
   --gray-10: #f4f4f4;
   --gray-20: #e0e0e0;
@@ -113,7 +113,7 @@
 /* ------------------------------------------------------------------ */
 /* Dark theme — Gray 90                                                */
 /* ------------------------------------------------------------------ */
-[data-theme='g90'] {
+[data-theme="g90"] {
   /* Semantic — surfaces */
   --background: var(--gray-90);
   --layer-01: var(--gray-80);

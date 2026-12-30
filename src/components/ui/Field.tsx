@@ -1,22 +1,18 @@
-import { useId, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
-import { cn } from '@/lib/cn';
-import { Icon } from './Icon';
-import { IconButton } from './Button';
+import { useId, useRef, useState, type ChangeEvent, type ReactNode } from "react";
+import { Icon } from "./Icon";
+import { IconButton } from "./Button";
 
 /**
  * Shared form primitives (Carbon-style underline fields).
  * Every field renders label + control + hint/error with the same
- * spacing, borders and focus treatment on every page.
+ * spacing, borders and focus treatment on every page. Styling lives
+ * in `src/index.css` (element selectors + `data-field` wrapper).
  */
-
-const controlClass =
-  'min-h-11 w-full min-w-0 border-b border-border-strong bg-field-01 px-4 text-sm text-text-primary transition-colors placeholder:text-text-placeholder hover:bg-field-hover focus:border-b-2 focus:border-focus focus:bg-field-01 disabled:cursor-not-allowed disabled:bg-layer-02 disabled:text-text-disabled';
-const labelClass = 'mb-2 block text-sm text-text-secondary';
 
 function Hint({ id, error, helper }: { id: string; error?: string; helper?: string }) {
   if (!error && !helper) return null;
   return (
-    <p id={id} role={error ? 'alert' : undefined} className={cn('mt-1 text-sm', error ? 'text-text-error' : 'text-text-secondary')}>
+    <p id={id} role={error ? "alert" : undefined}>
       {error || helper}
     </p>
   );
@@ -35,13 +31,12 @@ export type TextFieldProps = {
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
   autoComplete?: string;
   hideLabel?: boolean;
-  className?: string;
 };
 
 export function TextField({
   label,
   name,
-  type = 'text',
+  type = "text",
   placeholder,
   helper,
   error,
@@ -51,44 +46,45 @@ export function TextField({
   onChange,
   autoComplete,
   hideLabel,
-  className,
 }: TextFieldProps) {
   const id = useId();
   const [visible, setVisible] = useState(false);
-  const isPassword = type === 'password';
+  const isPassword = type === "password";
   return (
-    <div className={className}>
-      <label htmlFor={id} className={hideLabel ? 'sr-only' : labelClass}>
+    <div data-field>
+      <label htmlFor={id} data-hidden={hideLabel || undefined}>
         {label}
       </label>
-      <div className="relative">
+      <div data-field-control>
         <input
           id={id}
           name={name}
-          type={isPassword && visible ? 'text' : type}
+          type={isPassword && visible ? "text" : type}
           defaultValue={defaultValue}
           value={value}
           onChange={onChange}
           placeholder={placeholder}
           required={required}
-          autoComplete={autoComplete ?? (type === 'password' ? 'current-password' : type === 'email' ? 'email' : undefined)}
+          autoComplete={
+            autoComplete ??
+            (type === "password" ? "current-password" : type === "email" ? "email" : undefined)
+          }
           aria-invalid={!!error}
           aria-describedby={error || helper ? `${id}-hint` : undefined}
-          className={cn(controlClass, (isPassword || error) && 'pr-12', error && 'border-support-error focus:border-support-error')}
+          data-adorned={isPassword || error || undefined}
         />
         {isPassword && (
           <IconButton
-            aria-label={visible ? 'Hide password' : 'Show password'}
+            aria-label={visible ? "Hide password" : "Show password"}
             aria-pressed={visible}
             onClick={() => setVisible(!visible)}
-            className="absolute inset-y-0 right-0"
+            data-field-adornment
           >
-            <Icon name="eye" />
-            {visible && <span className="pointer-events-none absolute h-px w-5 -rotate-45 bg-current" />}
+            <Icon name={visible ? "eyeOff" : "eye"} />
           </IconButton>
         )}
         {error && !isPassword && (
-          <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center">
+          <span data-field-invalid aria-hidden="true">
             <Icon name="invalid" />
           </span>
         )}
@@ -110,7 +106,6 @@ export function SelectField({
   helper,
   error,
   hideLabel,
-  className,
 }: {
   label: string;
   name?: string;
@@ -121,38 +116,31 @@ export function SelectField({
   helper?: string;
   error?: string;
   hideLabel?: boolean;
-  className?: string;
 }) {
   const id = useId();
   return (
-    <div className={className}>
-      <label htmlFor={id} className={hideLabel ? 'sr-only' : labelClass}>
+    <div data-field>
+      <label htmlFor={id} data-hidden={hideLabel || undefined}>
         {label}
       </label>
-      <div className="relative">
-        <select
-          id={id}
-          name={name}
-          value={value}
-          defaultValue={defaultValue}
-          onChange={(e) => onChange?.(e.target.value)}
-          aria-invalid={!!error}
-          aria-describedby={error || helper ? `${id}-hint` : undefined}
-          className={cn(controlClass, 'appearance-none pr-9', error && 'border-support-error focus:border-support-error')}
-        >
-          {options.map((option) => {
-            const normalized = typeof option === 'string' ? { value: option, label: option } : option;
-            return (
-              <option key={normalized.value} value={normalized.value}>
-                {normalized.label}
-              </option>
-            );
-          })}
-        </select>
-        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-icon-secondary">
-          <Icon name="chevron" />
-        </span>
-      </div>
+      <select
+        id={id}
+        name={name}
+        value={value}
+        defaultValue={defaultValue}
+        onChange={(e) => onChange?.(e.target.value)}
+        aria-invalid={!!error}
+        aria-describedby={error || helper ? `${id}-hint` : undefined}
+      >
+        {options.map((option) => {
+          const normalized = typeof option === "string" ? { value: option, label: option } : option;
+          return (
+            <option key={normalized.value} value={normalized.value}>
+              {normalized.label}
+            </option>
+          );
+        })}
+      </select>
       <Hint id={`${id}-hint`} error={error} helper={helper} />
     </div>
   );
@@ -167,7 +155,6 @@ export function TextAreaField({
   helper,
   error,
   maxLength,
-  className,
 }: {
   label: ReactNode;
   name?: string;
@@ -177,14 +164,11 @@ export function TextAreaField({
   helper?: string;
   error?: string;
   maxLength?: number;
-  className?: string;
 }) {
   const id = useId();
   return (
-    <div className={className}>
-      <label htmlFor={id} className={labelClass}>
-        {label}
-      </label>
+    <div data-field>
+      <label htmlFor={id}>{label}</label>
       <textarea
         id={id}
         name={name}
@@ -194,7 +178,6 @@ export function TextAreaField({
         maxLength={maxLength}
         aria-invalid={!!error}
         aria-describedby={error || helper ? `${id}-hint` : undefined}
-        className={cn(controlClass, 'min-h-[84px] py-3', error && 'border-support-error focus:border-support-error')}
       />
       <Hint id={`${id}-hint`} error={error} helper={helper} />
     </div>
@@ -207,38 +190,40 @@ export function NumberField({
   onChange,
   min = 1,
   error,
-  className,
 }: {
   label: string;
   value: number;
   onChange: (value: number) => void;
   min?: number;
   error?: string;
-  className?: string;
 }) {
   const id = useId();
   return (
-    <div className={className}>
-      <label htmlFor={id} className={labelClass}>
-        {label}
-      </label>
-      <div className={cn('flex border-b border-border-strong bg-field-01 transition-colors hover:bg-field-hover focus-within:border-b-2 focus-within:border-focus', error && 'border-support-error')}>
+    <div data-field>
+      <label htmlFor={id}>{label}</label>
+      <div data-stepper>
         <input
           id={id}
           type="number"
           min={min}
           step={1}
           required
-          value={value || ''}
+          value={value || ""}
           onChange={(e) => onChange(e.target.valueAsNumber || 0)}
           aria-invalid={!!error}
           aria-describedby={error ? `${id}-hint` : undefined}
-          className="min-h-11 w-full min-w-0 appearance-none bg-transparent px-4 text-sm text-text-primary [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
-        <IconButton aria-label={`Decrease ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(value - 1)}>
+        <IconButton
+          aria-label={`Decrease ${label.toLowerCase()}`}
+          disabled={value <= min}
+          onClick={() => onChange(value - 1)}
+        >
           <Icon name="minus" />
         </IconButton>
-        <IconButton aria-label={`Increase ${label.toLowerCase()}`} className="border-l border-border-subtle" onClick={() => onChange(value + 1)}>
+        <IconButton
+          aria-label={`Increase ${label.toLowerCase()}`}
+          onClick={() => onChange(value + 1)}
+        >
           <Icon name="plus" />
         </IconButton>
       </div>
@@ -268,7 +253,6 @@ export function Checkbox({
     <input
       ref={ref}
       type="checkbox"
-      className="size-4 shrink-0 accent-brand"
       checked={checked}
       aria-label={hideLabel ? ariaLabel : undefined}
       onChange={(e) => onChange(e.target.checked)}
@@ -276,14 +260,14 @@ export function Checkbox({
   );
   if (hideLabel || !label) {
     return (
-      <label className="grid size-11 cursor-pointer place-items-center">
+      <label data-check-box>
         {input}
-        {label && <span className="sr-only">{label}</span>}
+        {label && <span data-hidden>{label}</span>}
       </label>
     );
   }
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-text-primary">
+    <label data-check>
       {input}
       {label}
     </label>
@@ -304,28 +288,35 @@ export function Radio({
   onChange: (value: string) => void;
 }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-text-primary">
-      <input type="radio" name={name} value={value} className="size-4 shrink-0 accent-brand" checked={checked} onChange={() => onChange(value)} />
+    <label data-check>
+      <input
+        type="radio"
+        name={name}
+        value={value}
+        checked={checked}
+        onChange={() => onChange(value)}
+      />
       {label}
     </label>
   );
 }
 
-export function Switch({ label, checked, onChange }: { label: string; checked: boolean; onChange: (checked: boolean) => void }) {
+export function Switch({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
   return (
-    <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="flex min-h-11 items-center gap-3 text-sm text-text-primary">
-      <span aria-hidden="true" className={cn('relative h-6 w-12 rounded-full transition-colors', checked ? 'bg-support-success' : 'bg-border-strong')}>
-        <span
-          className={cn(
-            'absolute top-0.5 grid size-5 place-items-center rounded-full bg-text-on-color text-support-success transition-all',
-            checked ? 'left-[26px]' : 'left-0.5',
-          )}
-        >
-          {checked && <span className="text-xs">✓</span>}
-        </span>
+    <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)}>
+      <span aria-hidden="true">
+        <span>{checked && <Icon name="check" size={12} />}</span>
       </span>
       <span>
-        {label} <span className="text-text-secondary">· {checked ? 'On' : 'Off'}</span>
+        {label} <span>· {checked ? "On" : "Off"}</span>
       </span>
     </button>
   );

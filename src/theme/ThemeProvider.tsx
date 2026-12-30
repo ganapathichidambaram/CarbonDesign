@@ -6,7 +6,7 @@ import {
   useMemo,
   useState,
   type ReactNode,
-} from 'react';
+} from "react";
 
 /**
  * Appearance preference handling.
@@ -22,39 +22,39 @@ import {
  * keep the key and the Gray 10 / Gray 90 mapping in sync with that script.
  */
 
-export type ThemePreference = 'system' | 'light' | 'dark';
-export type ResolvedTheme = 'light' | 'dark';
+export type ThemePreference = "system" | "light" | "dark";
+export type ResolvedTheme = "light" | "dark";
 
-export const THEME_STORAGE_KEY = 'carbon:theme-preference';
+export const THEME_STORAGE_KEY = "carbon:theme-preference";
 
 const THEME_COLOR: Record<ResolvedTheme, string> = {
-  light: '#f4f4f4', // Gray 10
-  dark: '#262626', // Gray 90
+  light: "#f4f4f4", // Gray 10
+  dark: "#262626", // Gray 90
 };
 
 function readStoredPreference(): ThemePreference {
   try {
     const value = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return value === 'light' || value === 'dark' || value === 'system' ? value : 'system';
+    return value === "light" || value === "dark" || value === "system" ? value : "system";
   } catch {
-    return 'system';
+    return "system";
   }
 }
 
 function readSystemTheme(): ResolvedTheme {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 function resolveTheme(preference: ThemePreference, system: ResolvedTheme): ResolvedTheme {
-  return preference === 'system' ? system : preference;
+  return preference === "system" ? system : preference;
 }
 
 function applyTheme(resolved: ResolvedTheme) {
   const root = document.documentElement;
-  root.dataset.theme = resolved === 'dark' ? 'g90' : 'g10';
+  root.dataset.theme = resolved === "dark" ? "g90" : "g10";
   root.style.colorScheme = resolved;
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', THEME_COLOR[resolved]);
+  if (meta) meta.setAttribute("content", THEME_COLOR[resolved]);
 }
 
 type ThemeContextValue = {
@@ -64,7 +64,7 @@ type ThemeContextValue = {
   resolvedTheme: ResolvedTheme;
   isDark: boolean;
   /** Token name of the active theme: 'g10' (light) or 'g90' (dark). */
-  themeToken: 'g10' | 'g90';
+  themeToken: "g10" | "g90";
   /** Persist a new preference and apply it immediately. */
   setPreference: (preference: ThemePreference) => void;
 };
@@ -81,11 +81,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [resolvedTheme]);
 
   useEffect(() => {
-    const query = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => setSystemTheme(query.matches ? 'dark' : 'light');
+    const query = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => setSystemTheme(query.matches ? "dark" : "light");
     onChange();
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
   }, []);
 
   const setPreference = useCallback((next: ThemePreference) => {
@@ -101,8 +101,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     () => ({
       preference,
       resolvedTheme,
-      isDark: resolvedTheme === 'dark',
-      themeToken: resolvedTheme === 'dark' ? 'g90' : 'g10',
+      isDark: resolvedTheme === "dark",
+      themeToken: resolvedTheme === "dark" ? "g90" : "g10",
       setPreference,
     }),
     [preference, resolvedTheme, setPreference],
@@ -113,6 +113,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
 export function useTheme(): ThemeContextValue {
   const context = useContext(ThemeContext);
-  if (!context) throw new Error('useTheme must be used within a ThemeProvider');
+  if (!context) throw new Error("useTheme must be used within a ThemeProvider");
   return context;
 }

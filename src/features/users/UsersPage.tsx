@@ -1,11 +1,11 @@
-import { Fragment, useState, type FormEvent } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Checkbox, SelectField, TextField } from '@/components/ui/Field';
-import { Panel, StatCard, Tag, Alert } from '@/components/ui/Panel';
-import { Tabs } from '@/components/ui/Tabs';
-import { Dialog } from '@/components/ui/Dialog';
-import { Icon } from '@/components/ui/Icon';
-import { PageHeader } from '@/components/layout/PageHeader';
+import { Fragment, useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/Button";
+import { Checkbox, SelectField, TextField } from "@/components/ui/Field";
+import { Panel, StatCard, Tag, Alert } from "@/components/ui/Panel";
+import { Tabs } from "@/components/ui/Tabs";
+import { Dialog } from "@/components/ui/Dialog";
+import { Icon } from "@/components/ui/Icon";
+import { PageHeader } from "@/components/layout/PageHeader";
 import {
   initials,
   permissionCatalog,
@@ -15,23 +15,25 @@ import {
   type RoleId,
   type UserStatus,
   type WorkspaceUser,
-} from '@/data/workspace';
-import { teams } from '@/data/projects';
+} from "@/data/workspace";
+import { teams } from "@/data/projects";
 
-const roleNames: Record<RoleId, string> = Object.fromEntries(roles.map((r) => [r.id, r.name])) as Record<RoleId, string>;
+const roleNames: Record<RoleId, string> = Object.fromEntries(
+  roles.map((r) => [r.id, r.name]),
+) as Record<RoleId, string>;
 
-const roleTones: Record<RoleId, 'info' | 'success' | 'neutral' | 'warning'> = {
-  owner: 'info',
-  admin: 'success',
-  editor: 'neutral',
-  viewer: 'neutral',
-  auditor: 'warning',
+const roleTones: Record<RoleId, "info" | "success" | "neutral" | "warning"> = {
+  owner: "info",
+  admin: "success",
+  editor: "neutral",
+  viewer: "neutral",
+  auditor: "warning",
 };
 
-const statusTones: Record<UserStatus, 'success' | 'warning' | 'error'> = {
-  Active: 'success',
-  Invited: 'warning',
-  Suspended: 'error',
+const statusTones: Record<UserStatus, "success" | "warning" | "error"> = {
+  Active: "success",
+  Invited: "warning",
+  Suspended: "error",
 };
 
 /** Permissions grouped by app page group (Dashboard, Projects, Manage, …). */
@@ -43,9 +45,9 @@ for (const permission of permissionCatalog) {
 }
 
 function lastActiveLabel(user: WorkspaceUser): string {
-  if (user.lastActiveDays === null) return 'Not signed in yet';
-  if (user.lastActiveDays === 0) return 'Today';
-  if (user.lastActiveDays === 1) return 'Yesterday';
+  if (user.lastActiveDays === null) return "Not signed in yet";
+  if (user.lastActiveDays === 0) return "Today";
+  if (user.lastActiveDays === 1) return "Yesterday";
   return `${user.lastActiveDays}d ago`;
 }
 
@@ -70,23 +72,25 @@ function EditUserDialog({
           onSave({ ...user, role, team, status });
         }}
       >
-        <div className="space-y-4 px-5 pt-3 pb-6 sm:px-6">
+        <div>
           <SelectField
             label="Role"
-            options={roles.filter((r) => r.id !== 'owner').map((r) => ({ value: r.id, label: r.name }))}
+            options={roles
+              .filter((r) => r.id !== "owner")
+              .map((r) => ({ value: r.id, label: r.name }))}
             value={role}
             onChange={(value) => setRole(value as RoleId)}
           />
           <SelectField label="Team" options={teams} value={team} onChange={setTeam} />
           <SelectField
             label="Status"
-            options={['Active', 'Invited', 'Suspended']}
+            options={["Active", "Invited", "Suspended"]}
             value={status}
             onChange={(value) => setStatus(value as UserStatus)}
           />
         </div>
-        <div className="grid grid-cols-2">
-          <Button variant="inverse" size="lg" onClick={onClose}>
+        <div>
+          <Button variant="secondary" size="lg" onClick={onClose}>
             Cancel
           </Button>
           <Button type="submit" size="lg">
@@ -107,34 +111,45 @@ function InviteUserDialog({
   onClose: () => void;
   onSave: (user: WorkspaceUser) => void;
 }) {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [role, setRole] = useState<RoleId>('viewer');
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState<RoleId>("viewer");
   const [team, setTeam] = useState<string>(teams[0]);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (!name.trim()) return setError('name');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError('email');
-    if (existingEmails.includes(email.trim().toLowerCase())) return setError('duplicate');
+    if (!name.trim()) return setError("name");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("email");
+    if (existingEmails.includes(email.trim().toLowerCase())) return setError("duplicate");
     onSave({
       id: Date.now(),
       name: name.trim(),
       email: email.trim().toLowerCase(),
       role,
       team,
-      status: 'Invited',
+      status: "Invited",
       lastActiveDays: null,
       mfa: false,
     });
   }
 
   return (
-    <Dialog title="Invite user" subtitle="They will appear as Invited until they accept and sign in." onClose={onClose}>
+    <Dialog
+      title="Invite user"
+      subtitle="They will appear as Invited until they accept and sign in."
+      onClose={onClose}
+    >
       <form onSubmit={submit} noValidate>
-        <div className="space-y-4 px-5 pt-3 pb-6 sm:px-6">
-          <TextField label="Full name" required placeholder="e.g. Alex Morgan" value={name} onChange={(e) => setName(e.target.value)} error={error === 'name' ? 'Required field.' : undefined} />
+        <div>
+          <TextField
+            label="Full name"
+            required
+            placeholder="e.g. Alex Morgan"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            error={error === "name" ? "Required field." : undefined}
+          />
           <TextField
             label="Work email"
             type="email"
@@ -142,19 +157,27 @@ function InviteUserDialog({
             placeholder="name@acmecorp.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            error={error === 'email' ? 'Enter a valid email address.' : error === 'duplicate' ? 'This email is already in the workspace.' : undefined}
+            error={
+              error === "email"
+                ? "Enter a valid email address."
+                : error === "duplicate"
+                  ? "This email is already in the workspace."
+                  : undefined
+            }
           />
           <SelectField
             label="Role"
-            options={roles.filter((r) => r.id !== 'owner').map((r) => ({ value: r.id, label: r.name }))}
+            options={roles
+              .filter((r) => r.id !== "owner")
+              .map((r) => ({ value: r.id, label: r.name }))}
             value={role}
             onChange={(value) => setRole(value as RoleId)}
             helper="Permissions for this role are managed in Roles & permissions."
           />
           <SelectField label="Team" options={teams} value={team} onChange={setTeam} />
         </div>
-        <div className="grid grid-cols-2">
-          <Button variant="inverse" size="lg" onClick={onClose}>
+        <div>
+          <Button variant="secondary" size="lg" onClick={onClose}>
             Cancel
           </Button>
           <Button type="submit" size="lg">
@@ -176,29 +199,29 @@ export function UsersPage({
 }: {
   users: WorkspaceUser[];
   rolePermissions: Record<RoleId, PermissionKey[]>;
-  initialTab: 'users' | 'roles';
+  initialTab: "users" | "roles";
   onUpdateUser: (user: WorkspaceUser) => void;
   onAddUser: (user: WorkspaceUser) => void;
   onTogglePermission: (role: RoleId, key: PermissionKey) => void;
 }) {
   const [tab, setTab] = useState(initialTab);
-  const [notice, setNotice] = useState('');
-  const [query, setQuery] = useState('');
-  const [roleFilter, setRoleFilter] = useState('All roles');
-  const [statusFilter, setStatusFilter] = useState('All statuses');
+  const [notice, setNotice] = useState("");
+  const [query, setQuery] = useState("");
+  const [roleFilter, setRoleFilter] = useState("All roles");
+  const [statusFilter, setStatusFilter] = useState("All statuses");
   const [editing, setEditing] = useState<WorkspaceUser | null>(null);
   const [inviting, setInviting] = useState(false);
 
   const filtered = users.filter(
     (user) =>
-      (roleFilter === 'All roles' || user.role === roleFilter) &&
-      (statusFilter === 'All statuses' || user.status === statusFilter) &&
+      (roleFilter === "All roles" || user.role === roleFilter) &&
+      (statusFilter === "All statuses" || user.status === statusFilter) &&
       `${user.name} ${user.email} ${user.team}`.toLowerCase().includes(query.trim().toLowerCase()),
   );
 
-  const activeCount = users.filter((u) => u.status === 'Active').length;
-  const invitedCount = users.filter((u) => u.status === 'Invited').length;
-  const adminCount = users.filter((u) => u.role === 'owner' || u.role === 'admin').length;
+  const activeCount = users.filter((u) => u.status === "Active").length;
+  const invitedCount = users.filter((u) => u.status === "Invited").length;
+  const adminCount = users.filter((u) => u.role === "owner" || u.role === "admin").length;
 
   return (
     <>
@@ -212,18 +235,37 @@ export function UsersPage({
         }
       />
 
-      <div className="mx-auto max-w-[1500px] space-y-5 px-4 py-5 sm:px-8 lg:px-10">
+      <div data-page>
         {notice && (
-          <Alert tone="success" onDismiss={() => setNotice('')}>
+          <Alert tone="success" onDismiss={() => setNotice("")}>
             {notice}
           </Alert>
         )}
 
-        <section aria-label="People summary" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard label="Total people" value={String(users.length).padStart(2, '0')} icon={<Icon name="users" />} />
-          <StatCard label="Active" value={String(activeCount).padStart(2, '0')} trend="Signed in at least once" icon={<Icon name="check" />} />
-          <StatCard label="Invited" value={String(invitedCount).padStart(2, '0')} trend="Awaiting first sign-in" icon={<Icon name="arrow" />} />
-          <StatCard label="Owner & admins" value={String(adminCount).padStart(2, '0')} trend="Can manage users and roles" icon={<Icon name="shield" />} />
+        <section aria-label="People summary" data-stats>
+          <StatCard
+            label="Total people"
+            value={String(users.length).padStart(2, "0")}
+            icon={<Icon name="users" />}
+          />
+          <StatCard
+            label="Active"
+            value={String(activeCount).padStart(2, "0")}
+            trend="Signed in at least once"
+            icon={<Icon name="check" />}
+          />
+          <StatCard
+            label="Invited"
+            value={String(invitedCount).padStart(2, "0")}
+            trend="Awaiting first sign-in"
+            icon={<Icon name="add" />}
+          />
+          <StatCard
+            label="Owner & admins"
+            value={String(adminCount).padStart(2, "0")}
+            trend="Can manage users and roles"
+            icon={<Icon name="shield" />}
+          />
         </section>
 
         <Panel>
@@ -231,18 +273,18 @@ export function UsersPage({
             idPrefix="people"
             label="Users and roles"
             tabs={[
-              { id: 'users', label: 'Users' },
-              { id: 'roles', label: 'Roles & permissions' },
+              { id: "users", label: "Users" },
+              { id: "roles", label: "Roles & permissions" },
             ]}
             activeId={tab}
-            onChange={(id) => setTab(id as 'users' | 'roles')}
+            onChange={(id) => setTab(id as "users" | "roles")}
           />
 
           <div role="tabpanel" id={`people-panel-${tab}`} aria-labelledby={`people-tab-${tab}`}>
-            {tab === 'users' ? (
+            {tab === "users" ? (
               <>
-                <div className="flex flex-wrap items-stretch gap-px border-b border-border-subtle bg-layer-02">
-                  <div className="min-w-[180px] flex-1">
+                <div data-toolbar>
+                  <div>
                     <TextField
                       label="Search users"
                       hideLabel
@@ -250,72 +292,67 @@ export function UsersPage({
                       placeholder="Search by name, email or team"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      className="[&_input]:border-b-0 [&_input]:bg-transparent [&_input]:hover:bg-transparent"
                     />
                   </div>
-                  <div className="w-44">
+                  <div>
                     <SelectField
                       label="Filter by role"
                       hideLabel
                       value={roleFilter}
                       onChange={setRoleFilter}
-                      options={['All roles', ...roles.map((r) => ({ value: r.id, label: r.name }))]}
-                      className="[&_select]:border-b-0 [&_select]:bg-transparent [&_select]:hover:bg-layer-hover"
+                      options={["All roles", ...roles.map((r) => ({ value: r.id, label: r.name }))]}
                     />
                   </div>
-                  <div className="w-44">
+                  <div>
                     <SelectField
                       label="Filter by status"
                       hideLabel
                       value={statusFilter}
                       onChange={setStatusFilter}
-                      options={['All statuses', 'Active', 'Invited', 'Suspended']}
-                      className="[&_select]:border-b-0 [&_select]:bg-transparent [&_select]:hover:bg-layer-hover"
+                      options={["All statuses", "Active", "Invited", "Suspended"]}
                     />
                   </div>
                 </div>
 
-                <div className="overflow-x-auto" role="region" tabIndex={0} aria-label="Users table">
-                  <table className="w-full min-w-[800px] text-left text-sm">
-                    <thead className="bg-layer-03 font-heading text-text-primary">
+                <div data-table-region role="region" tabIndex={0} aria-label="Users table">
+                  <table>
+                    <thead>
                       <tr>
-                        <th scope="col" className="p-3">User</th>
-                        <th scope="col" className="p-3">Role</th>
-                        <th scope="col" className="p-3">Team</th>
-                        <th scope="col" className="p-3">Status</th>
-                        <th scope="col" className="p-3">Last active</th>
-                        <th scope="col" className="p-3">MFA</th>
-                        <th scope="col" className="p-3">Actions</th>
+                        <th scope="col">User</th>
+                        <th scope="col">Role</th>
+                        <th scope="col">Team</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Last active</th>
+                        <th scope="col">MFA</th>
+                        <th scope="col">Actions</th>
                       </tr>
                     </thead>
                     <tbody>
                       {filtered.map((user) => (
-                        <tr key={user.id} className="border-t border-border-subtle transition-colors hover:bg-layer-hover">
-                          <th scope="row" className="p-3">
-                            <span className="flex items-center gap-3">
-                              <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-layer-02 font-heading text-xs font-semibold text-text-primary">
-                                {initials(user.name)}
-                              </span>
-                              <span className="min-w-0">
-                                <span className="block font-heading font-semibold text-text-primary">{user.name}</span>
-                                <span className="block font-normal text-text-secondary">{user.email}</span>
+                        <tr key={user.id}>
+                          <th scope="row">
+                            <span>
+                              <span aria-hidden="true">{initials(user.name)}</span>
+                              <span>
+                                <span>{user.name}</span>
+                                <span>{user.email}</span>
                               </span>
                             </span>
                           </th>
-                          <td className="p-3">
+                          <td>
                             <Tag tone={roleTones[user.role]}>{roleNames[user.role]}</Tag>
                           </td>
-                          <td className="p-3 text-text-secondary">{user.team}</td>
-                          <td className="p-3">
+                          <td>{user.team}</td>
+                          <td>
                             <Tag tone={statusTones[user.status]}>{user.status}</Tag>
                           </td>
-                          <td className="p-3 whitespace-nowrap text-text-secondary">{lastActiveLabel(user)}</td>
-                          <td className="p-3 text-text-secondary">{user.mfa ? 'On' : 'Off'}</td>
-                          <td className="p-3 whitespace-nowrap">
-                            {user.role === 'owner' ? (
-                              <span className="text-xs text-text-secondary">Workspace owner</span>
+                          <td>{lastActiveLabel(user)}</td>
+                          <td>{user.mfa ? "On" : "Off"}</td>
+                          <td>
+                            {user.role === "owner" ? (
+                              <small>Workspace owner</small>
                             ) : (
-                              <span className="flex gap-1">
+                              <span>
                                 <Button variant="ghost" size="sm" onClick={() => setEditing(user)}>
                                   Edit
                                 </Button>
@@ -323,12 +360,15 @@ export function UsersPage({
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => {
-                                    const nextStatus: UserStatus = user.status === 'Suspended' ? 'Active' : 'Suspended';
+                                    const nextStatus: UserStatus =
+                                      user.status === "Suspended" ? "Active" : "Suspended";
                                     onUpdateUser({ ...user, status: nextStatus });
-                                    setNotice(`${user.name} ${nextStatus === 'Suspended' ? 'suspended' : 'reactivated'}.`);
+                                    setNotice(
+                                      `${user.name} ${nextStatus === "Suspended" ? "suspended" : "reactivated"}.`,
+                                    );
                                   }}
                                 >
-                                  {user.status === 'Suspended' ? 'Reactivate' : 'Suspend'}
+                                  {user.status === "Suspended" ? "Reactivate" : "Suspend"}
                                 </Button>
                               </span>
                             )}
@@ -337,45 +377,47 @@ export function UsersPage({
                       ))}
                       {!filtered.length && (
                         <tr>
-                          <td className="h-20 px-4 text-center text-text-secondary" colSpan={7}>
-                            No users match your filters.
-                          </td>
+                          <td colSpan={7}>No users match your filters.</td>
                         </tr>
                       )}
                     </tbody>
                   </table>
                 </div>
-                <p className="px-4 py-3 text-sm text-text-secondary" aria-live="polite">
+                <p aria-live="polite">
                   Showing {filtered.length} of {users.length} users
                 </p>
               </>
             ) : (
-              <div className="space-y-5 p-4 sm:p-5">
-                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+              <div data-panel-body>
+                <div data-roles>
                   {roles.map((role) => (
-                    <article key={role.id} className="border border-border-subtle bg-layer-02 p-4">
-                      <h3 className="font-heading font-semibold text-text-primary">{role.name}</h3>
-                      <p className="mt-1 text-sm text-text-secondary">{role.description}</p>
-                      <p className="mt-3 text-sm text-text-secondary">
-                        {users.filter((u) => u.role === role.id).length} member{users.filter((u) => u.role === role.id).length === 1 ? '' : 's'} ·{' '}
+                    <article key={role.id} data-role>
+                      <h3>{role.name}</h3>
+                      <p>{role.description}</p>
+                      <p>
+                        {users.filter((u) => u.role === role.id).length} member
+                        {users.filter((u) => u.role === role.id).length === 1 ? "" : "s"} ·{" "}
                         {rolePermissions[role.id].length} permissions
                       </p>
                     </article>
                   ))}
                 </div>
 
-                <section aria-labelledby="permissions-matrix-heading" className="border border-border-subtle">
-                  <div className="border-b border-border-subtle p-4">
-                    <h3 id="permissions-matrix-heading" className="text-xl text-text-primary">Permissions matrix</h3>
-                    <p className="mt-0.5 text-sm text-text-secondary">Tick to grant a permission to a role. Changes apply immediately in this demo. The owner always has full access.</p>
+                <section aria-labelledby="permissions-matrix-heading" data-matrix>
+                  <div>
+                    <h3 id="permissions-matrix-heading">Permissions matrix</h3>
+                    <p>
+                      Tick to grant a permission to a role. Changes apply immediately in this demo.
+                      The owner always has full access.
+                    </p>
                   </div>
-                  <div className="overflow-x-auto" role="region" tabIndex={0} aria-label="Permissions matrix">
-                    <table className="w-full min-w-[760px] text-left text-sm">
-                      <thead className="bg-layer-03 font-heading text-text-primary">
+                  <div data-table-region role="region" tabIndex={0} aria-label="Permissions matrix">
+                    <table>
+                      <thead>
                         <tr>
-                          <th scope="col" className="p-3">Permission</th>
+                          <th scope="col">Permission</th>
                           {roles.map((role) => (
-                            <th key={role.id} scope="col" className="p-3 text-center whitespace-nowrap">
+                            <th key={role.id} scope="col">
                               {role.name}
                             </th>
                           ))}
@@ -384,40 +426,42 @@ export function UsersPage({
                       <tbody>
                         {permissionGroups.map(({ group, items }) => (
                           <Fragment key={group}>
-                            <tr className="bg-layer-02">
-                              <th scope="colgroup" colSpan={roles.length + 1} className="p-3 font-mono text-xs tracking-wide text-text-secondary">
+                            <tr>
+                              <th scope="colgroup" colSpan={roles.length + 1}>
                                 {group.toUpperCase()}
                               </th>
                             </tr>
                             {items.map((permission) => (
-                              <tr key={permission.key} className="border-t border-border-subtle">
-                            <th scope="row" className="p-3 font-normal">
-                              <span className="block font-heading font-semibold text-text-primary">{permission.label}</span>
-                              <span className="block text-xs text-text-secondary">{permission.description}</span>
-                            </th>
-                            {roles.map((role) =>
-                              role.id === 'owner' ? (
-                                <td key={role.id} className="p-3 text-center">
-                                  <span className="inline-flex items-center gap-1 text-link">
-                                    <Icon name="check" />
-                                    <span className="sr-only">Always enabled for Workspace owner</span>
+                              <tr key={permission.key}>
+                                <th scope="row">
+                                  <span>
+                                    <span>{permission.label}</span>
+                                    <span>{permission.description}</span>
                                   </span>
-                                </td>
-                              ) : (
-                                <td key={role.id} className="p-3">
-                                  <Checkbox
-                                    hideLabel
-                                    ariaLabel={`${permission.label} for ${role.name}`}
-                                    checked={rolePermissions[role.id].includes(permission.key)}
-                                    onChange={() => {
-                                      onTogglePermission(role.id, permission.key);
-                                      setNotice(
-                                        `${rolePermissions[role.id].includes(permission.key) ? 'Removed' : 'Granted'} “${permission.label}” ${rolePermissions[role.id].includes(permission.key) ? 'from' : 'to'} ${role.name}.`,
-                                      );
-                                    }}
-                                  />
-                                </td>
-                              ),
+                                </th>
+                                {roles.map((role) =>
+                                  role.id === "owner" ? (
+                                    <td key={role.id}>
+                                      <span>
+                                        <Icon name="check" />
+                                        <span data-hidden>Always enabled for Workspace owner</span>
+                                      </span>
+                                    </td>
+                                  ) : (
+                                    <td key={role.id}>
+                                      <Checkbox
+                                        hideLabel
+                                        ariaLabel={`${permission.label} for ${role.name}`}
+                                        checked={rolePermissions[role.id].includes(permission.key)}
+                                        onChange={() => {
+                                          onTogglePermission(role.id, permission.key);
+                                          setNotice(
+                                            `${rolePermissions[role.id].includes(permission.key) ? "Removed" : "Granted"} “${permission.label}” ${rolePermissions[role.id].includes(permission.key) ? "from" : "to"} ${role.name}.`,
+                                          );
+                                        }}
+                                      />
+                                    </td>
+                                  ),
                                 )}
                               </tr>
                             ))}

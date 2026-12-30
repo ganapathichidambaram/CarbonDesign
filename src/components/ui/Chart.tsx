@@ -19,8 +19,8 @@ export function BarChart({ data, ariaLabel }: { data: ChartDatum[]; ariaLabel: s
   const barWidth = Math.min(44, step * 0.55);
 
   return (
-    <div className="overflow-x-auto">
-      <svg viewBox={`0 0 ${width} ${height}`} className="h-auto w-full min-w-[440px]" role="img" aria-label={ariaLabel}>
+    <div data-chart>
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={ariaLabel}>
         {[0.25, 0.5, 0.75, 1].map((fraction) => (
           <line
             key={fraction}
@@ -32,7 +32,14 @@ export function BarChart({ data, ariaLabel }: { data: ChartDatum[]; ariaLabel: s
             strokeWidth={1}
           />
         ))}
-        <line x1={0} x2={width} y1={baseline} y2={baseline} stroke="var(--border-strong)" strokeWidth={1} />
+        <line
+          x1={0}
+          x2={width}
+          y1={baseline}
+          y2={baseline}
+          stroke="var(--border-strong)"
+          strokeWidth={1}
+        />
         {data.map((datum, index) => {
           const barHeight = (datum.value / max) * plotHeight;
           const x = step * index + (step - barWidth) / 2;
@@ -41,10 +48,22 @@ export function BarChart({ data, ariaLabel }: { data: ChartDatum[]; ariaLabel: s
             <g key={datum.label}>
               <title>{`${datum.label}: ${datum.value}`}</title>
               <rect x={x} y={y} width={barWidth} height={barHeight} fill="var(--brand)" />
-              <text x={x + barWidth / 2} y={y - 8} textAnchor="middle" fontSize={12} fill="var(--text-secondary)">
+              <text
+                x={x + barWidth / 2}
+                y={y - 8}
+                textAnchor="middle"
+                fontSize={12}
+                fill="var(--text-secondary)"
+              >
                 {datum.value}
               </text>
-              <text x={x + barWidth / 2} y={baseline + 22} textAnchor="middle" fontSize={12} fill="var(--text-secondary)">
+              <text
+                x={x + barWidth / 2}
+                y={baseline + 22}
+                textAnchor="middle"
+                fontSize={12}
+                fill="var(--text-secondary)"
+              >
                 {datum.label}
               </text>
             </g>
@@ -55,19 +74,29 @@ export function BarChart({ data, ariaLabel }: { data: ChartDatum[]; ariaLabel: s
   );
 }
 
-export type DonutSegment = { label: string; value: number; /** CSS variable color, e.g. 'var(--brand)'. */ color: string };
+export type DonutSegment = {
+  label: string;
+  value: number;
+  /** CSS variable color, e.g. 'var(--brand)'. */ color: string;
+};
 
-export function DonutChart({ segments, centerLabel }: { segments: DonutSegment[]; centerLabel: string }) {
+export function DonutChart({
+  segments,
+  centerLabel,
+}: {
+  segments: DonutSegment[];
+  centerLabel: string;
+}) {
   const total = segments.reduce((sum, s) => sum + s.value, 0) || 1;
   const radius = 62;
   const circumference = 2 * Math.PI * radius;
   let offset = 0;
 
-  const summary = segments.map((s) => `${s.label}: ${s.value}`).join(', ');
+  const summary = segments.map((s) => `${s.label}: ${s.value}`).join(", ");
 
   return (
-    <div className="flex flex-wrap items-center gap-5">
-      <svg viewBox="0 0 180 180" className="size-44 shrink-0" role="img" aria-label={`Breakdown — ${summary}`}>
+    <div data-chart="donut">
+      <svg viewBox="0 0 180 180" role="img" aria-label={`Breakdown — ${summary}`}>
         <g transform="rotate(-90 90 90)">
           {segments.map((segment) => {
             const length = (segment.value / total) * circumference;
@@ -97,12 +126,12 @@ export function DonutChart({ segments, centerLabel }: { segments: DonutSegment[]
           {centerLabel}
         </text>
       </svg>
-      <ul className="min-w-40 flex-1 space-y-2 text-sm">
+      <ul>
         {segments.map((segment) => (
-          <li key={segment.label} className="flex items-center gap-2">
-            <span aria-hidden="true" className="size-3 shrink-0" style={{ backgroundColor: segment.color }} />
-            <span className="flex-1 text-text-secondary">{segment.label}</span>
-            <span className="font-heading font-semibold text-text-primary">{segment.value}</span>
+          <li key={segment.label}>
+            <span aria-hidden="true" style={{ backgroundColor: segment.color }} />
+            <span>{segment.label}</span>
+            <span>{segment.value}</span>
           </li>
         ))}
       </ul>

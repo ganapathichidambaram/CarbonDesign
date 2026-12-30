@@ -1,15 +1,16 @@
-import { useState, type ReactNode } from 'react';
-import { Icon } from '@/components/ui/Icon';
-import { IconButton } from '@/components/ui/Button';
-import { MobileNav, TopNav } from './TopNav';
-import { UserMenu } from './UserMenu';
-import type { PageId } from '@/lib/router';
+import { useState, type ReactNode } from "react";
+import { Icon } from "@/components/ui/Icon";
+import { IconButton } from "@/components/ui/Button";
+import { MobileNav, TopNav } from "./TopNav";
+import { UserMenu } from "./UserMenu";
+import type { PageId } from "@/lib/router";
 
 /**
  * App frame: one sticky header row — product name (left), primary
  * navigation (centred), account menu (right) — over the page
  * content. No sidebar, no second nav row. The account menu holds
  * the appearance preference and the app's only Sign out action.
+ * Styled globally in `src/index.css`.
  */
 export function AppShell({
   page,
@@ -36,34 +37,34 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-dvh bg-background font-sans text-sm text-text-primary">
+    <div data-shell>
       <a
+        data-skip-link
         href="#main"
         onClick={(e) => {
           // Hash routing owns the URL hash, so move focus manually instead of navigating.
           e.preventDefault();
-          document.querySelector<HTMLElement>('#main h1')?.focus();
+          document.querySelector<HTMLElement>("#main h1")?.focus();
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-[var(--z-dialog)] focus:bg-brand focus:p-3 focus:text-text-on-color"
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-[var(--z-header)] bg-background shadow-[0_1px_0_var(--border-subtle)]">
+      <header data-app-header>
         {/* Single header row: brand · centred nav · account menu */}
-        <div className="flex min-h-12 items-stretch">
-          {/* Single mobile nav toggle — rendered once; CSS hides it on desktop. */}
+        <div>
+          {/* Single mobile nav toggle — rendered once; CSS shows it only on small screens. */}
           <IconButton
-            aria-label={mobileNav ? 'Close navigation' : 'Open navigation'}
+            aria-label={mobileNav ? "Close navigation" : "Open navigation"}
             aria-expanded={mobileNav}
             aria-controls="mobile-nav"
-            className="size-12 self-center lg:hidden"
+            data-mobile-toggle=""
             onClick={() => setMobileNav(!mobileNav)}
           >
-            <Icon name={mobileNav ? 'close' : 'menu'} />
+            <Icon name={mobileNav ? "close" : "menu"} />
           </IconButton>
-          <div className="flex items-center gap-2 pr-2 pl-4 lg:pl-6">
-            <span className="font-heading font-semibold whitespace-nowrap">IBM</span>
-            <span className="truncate font-heading font-semibold">Carbon Workspace</span>
+          <div data-brand>
+            <span>IBM</span>
+            <span>Carbon Workspace</span>
           </div>
 
           <TopNav page={page} sub={sub} onNavigate={navigate} />
@@ -71,14 +72,12 @@ export function AppShell({
           <UserMenu name={userName} email={userEmail} onSignOut={onSignOut} />
         </div>
 
-        <div id="mobile-nav" className={mobileNav ? 'block lg:hidden' : 'hidden'}>
+        <div data-mobile-nav data-open={mobileNav}>
           <MobileNav page={page} sub={sub} onNavigate={navigate} />
         </div>
       </header>
 
-      <main id="main" className="min-w-0">
-        {children}
-      </main>
+      <main id="main">{children}</main>
     </div>
   );
 }

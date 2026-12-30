@@ -7,8 +7,8 @@ import {
   type Role,
   type RoleId,
   type WorkspaceUser,
-} from './workspace';
-import type { PermissionDefinition } from './workspace';
+} from "./workspace";
+import type { PermissionDefinition } from "./workspace";
 
 /**
  * Mock API adapter — the only place pages get workspace data from.
