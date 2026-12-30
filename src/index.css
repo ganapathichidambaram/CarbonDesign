@@ -1,13 +1,62 @@
 @import 'tailwindcss';
+@import './theme/tokens.css';
 
-@font-face { font-family: 'IBM Plex Sans:Regular'; src: url('https://static.figma.com/font/IBMPlexSans_wdth_wght__1') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'IBM Plex Sans:Light'; src: url('https://static.figma.com/font/IBMPlexSans_wdth_wght__1') format('woff2'); font-style: normal; font-weight: 300; font-display: swap; }
-@font-face { font-family: 'IBM Plex Sans:SemiBold'; src: url('https://static.figma.com/font/IBMPlexSans_wdth_wght__1') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
-@font-face { font-family: 'IBM Plex Mono:Regular'; src: url('https://static.figma.com/font/IBMPlexMono-Regular_2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Noto Sans Math:Regular'; src: url('https://static.figma.com/font/NotoSansMath-Regular_1') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Noto Sans Symbols2:Regular'; src: url('https://static.figma.com/font/NotoSansSymbols2-Regular_5') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Noto Sans Symbols:Regular'; src: url('https://static.figma.com/font/NotoSansSymbols-VF_2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Noto Sans:Regular'; src: url('https://static.figma.com/font/NotoSans-VF_3') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face {
+  font-family: 'IBM Plex Sans:Regular';
+  src: url('https://static.figma.com/font/IBMPlexSans_wdth_wght__1') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans:Light';
+  src: url('https://static.figma.com/font/IBMPlexSans_wdth_wght__1') format('woff2');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans:SemiBold';
+  src: url('https://static.figma.com/font/IBMPlexSans_wdth_wght__1') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono:Regular';
+  src: url('https://static.figma.com/font/IBMPlexMono-Regular_2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans Math:Regular';
+  src: url('https://static.figma.com/font/NotoSansMath-Regular_1') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans Symbols2:Regular';
+  src: url('https://static.figma.com/font/NotoSansSymbols2-Regular_5') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans Symbols:Regular';
+  src: url('https://static.figma.com/font/NotoSansSymbols-VF_2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans:Regular';
+  src: url('https://static.figma.com/font/NotoSans-VF_3') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 @theme {
   --font-sans: 'IBM Plex Sans:Regular', system-ui, sans-serif;
@@ -16,64 +65,84 @@
   --font-mono: 'IBM Plex Mono:Regular', monospace;
 }
 
+/**
+ * Map semantic tokens (see src/theme/tokens.css) to Tailwind colors.
+ * This is what makes utilities like `bg-layer-01`, `text-text-secondary`
+ * and `border-border-subtle` theme-aware everywhere in the app.
+ */
 @theme inline {
-  --color-canvas: var(--background);
-  --color-layer: var(--layer-01);
-  --color-raised: var(--layer-02);
-  --color-tablehead: var(--layer-03);
-  --color-field: var(--field-01);
-  --color-inner: var(--field-02);
-  --color-line: var(--border-subtle);
-  --color-rule: var(--border-strong);
-  --color-ink: var(--text-primary);
-  --color-muted: var(--text-secondary);
-  --color-link: var(--link-primary);
-  --color-danger: var(--text-error);
-  --color-good: var(--status-success);
-  --color-wait: var(--status-warning);
-  --color-hover: var(--layer-hover);
-  --color-selected: var(--layer-selected);
-  --color-brand: #0f62fe;
-  --color-brand-hover: #0353e9;
+  --color-background: var(--background);
+  --color-layer-01: var(--layer-01);
+  --color-layer-02: var(--layer-02);
+  --color-layer-03: var(--layer-03);
+  --color-layer-hover: var(--layer-hover);
+  --color-layer-active: var(--layer-active);
+  --color-layer-selected: var(--layer-selected);
+  --color-field-01: var(--field-01);
+  --color-field-02: var(--field-02);
+  --color-field-hover: var(--field-hover);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-interactive: var(--border-interactive);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-placeholder: var(--text-placeholder);
+  --color-text-disabled: var(--text-disabled);
+  --color-text-error: var(--text-error);
+  --color-text-success: var(--text-success);
+  --color-text-warning: var(--text-warning);
+  --color-text-link: var(--text-link);
+  --color-text-on-color: var(--text-on-color);
+  --color-text-inverse: var(--text-inverse);
+  --color-icon-primary: var(--icon-primary);
+  --color-icon-secondary: var(--icon-secondary);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-active: var(--brand-active);
+  --color-focus: var(--focus);
+  --color-background-inverse: var(--background-inverse);
+  --color-support-error: var(--support-error);
+  --color-support-success: var(--support-success);
+  --color-support-warning: var(--support-warning);
+  --color-support-info: var(--support-info);
+  --color-support-error-bg: var(--support-error-bg);
+  --color-support-success-bg: var(--support-success-bg);
+  --color-support-warning-bg: var(--support-warning-bg);
+  --color-support-info-bg: var(--support-info-bg);
+  --color-overlay: var(--overlay);
+  --color-skeleton: var(--skeleton);
 }
 
 @layer base {
-  [data-theme] {
-    --background: #fff; --layer-01: #f4f4f4; --layer-02: #fff; --layer-03: #e0e0e0;
-    --field-01: #f4f4f4; --field-02: #fff; --border-subtle: #e0e0e0; --border-strong: #8d8d8d;
-    --text-primary: #161616; --text-secondary: #525252; --text-error: #da1e28;
-    --link-primary: #0043ce; --status-success: #198038; --status-warning: #8a3800;
-    --layer-hover: #e8e8e8; --layer-selected: #d0e2ff;
-    color-scheme: light;
-  }
-  [data-theme='g10'] {
-    --background: #f4f4f4; --layer-01: #fff; --layer-02: #f4f4f4; --layer-03: #e0e0e0;
-    --field-01: #fff; --field-02: #f4f4f4; --border-subtle: #d6d6d6;
-    --layer-hover: #e8e8e8;
-  }
-  [data-theme='g90'], [data-theme='g100'] {
-    --background: #262626; --layer-01: #393939; --layer-02: #525252; --layer-03: #525252;
-    --field-01: #393939; --field-02: #525252; --border-subtle: #525252; --border-strong: #a8a8a8;
-    --text-primary: #f4f4f4; --text-secondary: #c6c6c6; --text-error: #ff8389;
-    --link-primary: #a6c8ff; --status-success: #6fdc8c; --status-warning: #f1c21b;
-    --layer-hover: #474747; --layer-selected: #002d9c;
-    color-scheme: dark;
-  }
-  [data-theme='g100'] {
-    --background: #161616; --layer-01: #262626; --layer-02: #393939; --layer-03: #393939;
-    --field-01: #262626; --field-02: #393939; --border-subtle: #393939; --layer-hover: #333;
-  }
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  body { font-variation-settings: 'wdth' 100; }
-  :where(button:not(:disabled), summary, select, input[type='checkbox'], input[type='radio']) { cursor: pointer; }
-  :where(input, textarea)::placeholder { color: var(--text-secondary); opacity: 1; }
+  body {
+    font-variation-settings: 'wdth' 100;
+    background-color: var(--background);
+    color: var(--text-primary);
+  }
+
+  :where(button:not(:disabled), summary, select, input[type='checkbox'], input[type='radio']) {
+    cursor: pointer;
+  }
+
+  :where(input, textarea)::placeholder {
+    color: var(--text-placeholder);
+    opacity: 1;
+  }
+
+  ::selection {
+    background-color: var(--layer-selected);
+    color: var(--text-primary);
+  }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
-    outline: 2px solid var(--link-primary, #0f62fe);
+    outline: 2px solid var(--focus);
     outline-offset: -2px;
   }
 
