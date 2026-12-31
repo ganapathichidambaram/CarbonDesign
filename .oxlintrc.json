@@ -1,0 +1,40 @@
+{
+  // Oxlint config: fast linting for TS/TSX/JS/JSON, no ESLint dependencies.
+  // Schema: ./node_modules/oxlint/configuration_schema.json
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "jsx-a11y", "typescript", "unicorn", "oxc"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "warn"
+  },
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2022": true
+  },
+  "settings": {
+    "react": { "version": "19.0" }
+  },
+  "rules": {
+    // Automatic JSX runtime ("jsx": "react-jsx") does not need React in scope.
+    "react/react-in-jsx-scope": "off",
+    // React Compiler / hooks advisories: visible in the editor, non-blocking.
+    "react/exhaustive-effect-dependencies": "warn",
+    "react/refs": "warn",
+    "react/set-state-in-effect": "warn",
+    "react/immutability": "warn",
+    // Semantic HTML/ARIA guidance that the current markup handles with data-* hooks.
+    "jsx-a11y/prefer-tag-over-role": "warn",
+    "jsx-a11y/no-noninteractive-tabindex": "warn",
+    "jsx-a11y/interactive-supports-focus": "warn",
+    "jsx-a11y/control-has-associated-label": "warn",
+    "jsx-a11y/no-static-element-interactions": "warn",
+    "jsx-a11y/click-events-have-key-events": "warn",
+    "jsx-a11y/no-noninteractive-element-interactions": "warn",
+    // Opinionated rules intentionally not enforced here.
+    "unicorn/consistent-function-scoping": "off",
+    "unicorn/no-array-sort": "off"
+  },
+  "ignorePatterns": ["dist/**", "node_modules/**"]
+}

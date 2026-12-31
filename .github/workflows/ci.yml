@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          # Reads "packageManager" from package.json (pnpm@10.34.3).
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies from the committed lockfile
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck, lint, and format check
+        run: pnpm check
+      - name: Production build
+        run: pnpm build
