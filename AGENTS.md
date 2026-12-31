@@ -7,15 +7,24 @@ TSX — components render plain semantic markup; all styling lives in
 
 ## Development
 
+**Use pnpm only** — `pnpm-lock.yaml` is the single committed lockfile. Do not run
+`npm install` (it generates `package-lock.json` and an incompatible `node_modules`);
+a guard script fails fast on npm/yarn/bun. See `docs/tooling.md` for details.
+
 ```sh
-pnpm install
-pnpm dev        # Vite dev server (host 0.0.0.0, port $PORT or 8443)
-pnpm build      # production build to dist/
-pnpm preview    # serve the production build
-pnpm format     # oxfmt
+corepack enable          # activates the pnpm version in packageManager
+pnpm install             # or: pnpm install --frozen-lockfile
+pnpm dev                 # Vite dev server (host 0.0.0.0, port $PORT or 8443)
+pnpm build               # typecheck + production build to dist/
+pnpm preview             # serve the production build
+pnpm typecheck           # tsc --noEmit
+pnpm lint                # oxlint (.oxlintrc.json); pnpm lint:fix to auto-fix
+pnpm format              # oxfmt (.oxfmtrc.json); pnpm format:check to verify
+pnpm check               # typecheck + lint + format:check
 ```
 
-Toolchain versions are pinned in `.mise.toml` (Node 22, pnpm 10.34.3).
+Toolchain versions are pinned in `.mise.toml` and `.nvmrc` (Node 22) and
+`package.json` (`pnpm@10.34.3`). Editor config: `.editorconfig`, `.vscode/`.
 
 ## Project Structure
 
@@ -89,6 +98,7 @@ Add a page: create `src/features/<name>/<Name>Page.tsx`, register it in
 
 ## Code quality
 
-- TypeScript strict mode; `pnpm exec tsc --noEmit` must pass.
-- Format with `pnpm format` (oxfmt).
+- TypeScript strict mode; `pnpm typecheck` must pass.
+- Lint with `pnpm lint` (oxlint) — errors must be 0; warnings are advisory.
+- Format with `pnpm format` (oxfmt); verify with `pnpm check`.
 - Use double quotes for strings containing apostrophes, or escape them.
